@@ -77,7 +77,13 @@ with col2:
                 arr = np.array(image.resize((width, height)), dtype=np.float32)
                 arr = preprocess_input(arr)
                 scores = model.predict(arr[None, ...], verbose=0)[0]
+                st.write("Kích thước ảnh:", arr.shape)
 
+st.write("Giá trị ảnh nhỏ nhất:", float(arr.min()))
+
+st.write("Giá trị ảnh lớn nhất:", float(arr.max()))
+
+st.write("Số lớp dự đoán:", len(scores))
             if len(scores) != len(classes):
                 raise ValueError("Số lớp không khớp với mô hình.")
 
