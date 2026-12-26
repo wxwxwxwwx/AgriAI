@@ -33,18 +33,21 @@ st.divider()
 
 try:
     model, classes = load_ai()
+
     st.subheader("🔧 Kiểm tra mô hình AI")
 
-st.write("Input shape:", model.input_shape)
-st.write("Output shape:", model.output_shape)
+    st.write("Input shape:", model.input_shape)
+    st.write("Output shape:", model.output_shape)
 
-st.write("Số lớp trong JSON:", len(classes))
-st.write("Số lớp đầu ra:", model.output_shape[-1])
+    st.write("Số lớp trong JSON:", len(classes))
+    st.write("Số lớp đầu ra:", model.output_shape[-1])
 
-if model.output_shape[-1] == len(classes) == 38:
-    st.success("Cấu trúc 38 lớp hợp lệ.")
-else:
-    st.error("Số lớp đầu ra không khớp!")
+    if model.output_shape[-1] == len(classes) == 38:
+        st.success("Cấu trúc 38 lớp hợp lệ.")
+    else:
+        st.error("Số lớp đầu ra không khớp!")
+        st.stop()
+
 except Exception as e:
     st.error(f"Không tải được mô hình: {e}")
     st.stop()
@@ -52,6 +55,7 @@ except Exception as e:
 st.success(f"Đã tải mô hình | {len(classes)} lớp nhận diện")
 
 col1, col2 = st.columns(2)
+
 
 with col1:
     st.subheader("📷 Tải ảnh cây trồng")
